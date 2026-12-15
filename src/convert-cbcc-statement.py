@@ -139,7 +139,7 @@ def main():
             # Map the description to a name and category using the payee mappings
             description = tx["description"].replace("\n", " ").strip()
             #print(f"Original description: '{description}'")
-            entry = payee_mappings.get(description, {})
+            entry = find_payee_mapping(description, payee_mappings)
             if entry:
                 payee_name = entry.get("name", description)
                 category = entry.get("category", "Miscellaneous")

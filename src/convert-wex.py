@@ -47,15 +47,15 @@ with open('input/' + filename, newline='\n') as csvfile:
           transaction = date + '\nN' + action + '\nY' + fundname + '\nI' + price + '\nQ' + units + '\nU' + amount + '\nT' + amount + '\n^\n'
           outputfile.write(transaction)
 
-        elif (row['TransName'] == 'Custodial Management Fee'):
+        elif (row['TransName'] == 'Custodian Management Fee'):
           action = 'Sell'
           # Putting it all together
           # Units and amount have a - as a prefix
           transaction = date + '\nN' + action + '\nY' + fundname + '\nI' + price + '\nQ' + units.replace("-", "") + '\nO' + amount.replace("-", "") + '\n^\n'
           outputfile.write(transaction)
 
-        elif (row['TransName'] == 'Custodial Management Fee - Cash disbursement'):
-          # TODO : Handle Custodial Management Fee - Cash disbursement
+        elif (row['TransName'] == 'Custodian Management Fee - Cash disbursement'):
+          # TODO : Handle Custodian Management Fee - Cash disbursement
           print('This not handled yet: ' + row['TransName'])
 
         elif (row['TransName'] == 'Reinvested Dividend'):
