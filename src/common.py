@@ -23,6 +23,13 @@ def load_payee_mappings() -> dict:
   with open('input/payee-mappings.json', 'r') as f:
     return json.load(f)
 
+def find_payee_mapping(description: str, payee_mappings: dict) -> dict:
+  entry = payee_mappings.get(description, {})
+  if entry or '*' not in description:
+    return entry
+
+  return payee_mappings.get(description.split('*', 1)[0].strip(), {})
+
 # Format the date into the needed format
 def format_date_yy(date):
   month = date[0:2]

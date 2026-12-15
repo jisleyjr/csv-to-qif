@@ -7,7 +7,33 @@ import os
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
 
-from common import format_bell_date, strip_currency
+from common import find_payee_mapping, format_bell_date, strip_currency
+
+
+class TestFindPayeeMapping(unittest.TestCase):
+    """find_payee_mapping falls back to the text before '*' when needed."""
+
+    def test_exact_match_takes_precedence(self):
+        mappings = {
+            "AMAZON MKTPL*ORDER123": {"name": "Specific Amazon", "category": "Shopping"},
+            "AMAZON MKTPL": {"name": "Amazon", "category": "Miscellaneous"},
+        }
+
+        self.assertEqual(
+            find_payee_mapping("AMAZON MKTPL*ORDER123", mappings),
+            {"name": "Specific Amazon", "category": "Shopping"},
+        )
+
+    def test_falls_back_to_text_before_asterisk(self):
+        mappings = {"AMAZON MKTPL": {"name": "Amazon", "category": "Miscellaneous"}}
+
+        self.assertEqual(
+            find_payee_mapping("AMAZON MKTPL*J89VE50J3 440 TERRY AVE N", mappings),
+            {"name": "Amazon", "category": "Miscellaneous"},
+        )
+
+    def test_unmatched_description_returns_empty_mapping(self):
+        self.assertEqual(find_payee_mapping("UNKNOWN PAYEE", {}), {})
 
 
 class TestFormatBellDate(unittest.TestCase):

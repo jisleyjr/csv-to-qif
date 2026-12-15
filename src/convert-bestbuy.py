@@ -34,7 +34,7 @@ with open('input/' + filename, newline='\n', encoding='utf-8-sig') as csvfile:
     if payee == "ONLINE PAYMENT":
       continue
     
-    entry = payee_mappings.get(payee, {})
+    entry = find_payee_mapping(payee, payee_mappings)
     if entry:
       payee = entry.get("name", payee)
       category = entry.get("category", "Miscellaneous")
